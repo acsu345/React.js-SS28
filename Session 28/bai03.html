@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function processArray(arr, callback) {
+    if (!Array.isArray(arr)) {
+        throw new Error("Tham số đầu tiên phải là một mảng");
+    }
+    if (typeof callback !== "function") {
+        throw new Error("Tham số thứ hai phải là một hàm");
+    }
+    arr.forEach((element, index) => {
+        if (!Number.isInteger(element)) {
+            throw new Error("Tất cả phần tử trong mảng phải là số nguyên");
+        }
+        setTimeout(() => {
+            callback(element, index);
+        }, 1000 * index);
+    });
+}
+const numbers = [1, 2, 3, 4, 5];
+
+processArray(numbers, (element, index) => {
+    console.log("Phần tử thứ:", element);
+});
+    </script>
+</body>
+</html>

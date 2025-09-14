@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function displayNumbers(callback, delay) {
+    if (typeof callback !== "function") {
+        throw new Error("callback phải là một hàm");
+    }
+    if (!Number.isInteger(delay) || delay <= 0) {
+        throw new Error("delay phải là một số nguyên dương");
+    }
+    let current = 1;
+    setInterval(() => {
+        callback(current);
+        current++;
+    }, delay);
+}
+displayNumbers((num) => {
+    console.log("Số thứ tự:", num);
+}, 1000);
+    </script>
+</body>
+</html>
